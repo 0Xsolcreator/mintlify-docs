@@ -1,0 +1,33 @@
+
+To perform actions like creating pools, adding or removing liquidity, 
+and executing swaps, you need token metadata information. This guide 
+shows you a way you can configure reusable token metadata in a `constants.ts` 
+file.
+
+## Base Token
+The base token is the primary token in a liquidity pair.
+
+```typescript
+const PYUSD_TOKEN_DEVNET = {
+    id: "pyusd",
+    mintAddress: "CXk2AMBfi3TwaEL2468s6zP8xq9NxTXjp9gjMgzeUynM",
+    symbol: "PYUSD",
+    name: "PAYPAL USD",
+    decimals: 6,
+}
+```
+
+<Info>You can get PYUSD tokens from the [Google faucet](https://cloud.google.com/application/web3/faucet/solana/devnet/pyusd)</Info>
+
+## Quote Token
+The quote token represents the value of the base token in the trading pair.
+
+```typescript
+const WSOL_TOKEN_DEVNET = {
+    id: "wsol",
+    mintAddress: "So11111111111111111111111111111111111111112",
+    symbol: "WSOL",
+    name: "Wrapped SOL",
+    decimals: 9,
+}
+```
