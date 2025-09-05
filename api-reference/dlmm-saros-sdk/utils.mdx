@@ -1,0 +1,177 @@
+---
+title: 'Utility Functions'
+---
+
+The SDK provides several utility functions for calculations and type conversions.
+
+## Math Functions
+
+<br/>
+
+### divRem
+
+Performs division and returns the quotient and remainder.
+
+**Parameters**
+
+<ParamField path="numerator" type="number" required>
+  The numerator.
+</ParamField>
+<ParamField path="denominator" type="number" required>
+  The denominator.
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="[number, number]">
+  An array containing the quotient and remainder.
+</ResponseField>
+
+### mulDiv
+
+Multiplies two numbers and then divides by a denominator, with rounding.
+
+**Parameters**
+
+<ParamField path="x" type="number" required>
+  The first number.
+</ParamField>
+<ParamField path="y" type="number" required>
+  The second number.
+</ParamField>
+<ParamField path="denominator" type="number" required>
+  The denominator.
+</ParamField>
+<ParamField path="rounding" type="'up' | 'down'" required>
+  The rounding direction.
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="number">
+  The result of the calculation.
+</ResponseField>
+
+### mulShr
+
+Multiplies two numbers and then right-shifts the result.
+
+**Parameters**
+
+<ParamField path="x" type="number" required>
+  The first number.
+</ParamField>
+<ParamField path="y" type="number" required>
+  The second number.
+</ParamField>
+<ParamField path="offset" type="number" required>
+  The number of bits to shift.
+</ParamField>
+<ParamField path="rounding" type="'up' | 'down'" required>
+  The rounding direction.
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="number">
+  The result of the calculation.
+</ResponseField>
+
+### shlDiv
+
+Left-shifts a number and then divides by another number.
+
+**Parameters**
+
+<ParamField path="x" type="number" required>
+  The number to shift.
+</ParamField>
+<ParamField path="y" type="number" required>
+  The divisor.
+</ParamField>
+<ParamField path="offset" type="number" required>
+  The number of bits to shift.
+</ParamField>
+<ParamField path="rounding" type="'up' | 'down'" required>
+  The rounding direction.
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="number">
+  The result of the calculation.
+</ResponseField>
+
+## Price Functions
+
+<br/>
+
+### getPriceFromId
+
+Calculates the price from a bin ID.
+
+**Parameters**
+
+<ParamField path="bin_step" type="number" required>
+  The bin step of the liquidity pool.
+</ParamField>
+<ParamField path="bin_id" type="number" required>
+  The ID of the bin.
+</ParamField>
+<ParamField path="baseTokenDecimal" type="number" required>
+  The decimals of the base token.
+</ParamField>
+<ParamField path="quoteTokenDecimal" type="number" required>
+  The decimals of the quote token.
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="number">
+  The price.
+</ResponseField>
+
+### getIdFromPrice
+
+Calculates the bin ID from a price.
+
+**Parameters**
+
+<ParamField path="price" type="number" required>
+  The price.
+</ParamField>
+<ParamField path="binStep" type="number" required>
+  The bin step of the liquidity pool.
+</ParamField>
+<ParamField path="baseTokenDecimal" type="number" required>
+  The decimals of the base token.
+</ParamField>
+<ParamField path="quoteTokenDecimal" type="number" required>
+  The decimals of the quote token.
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="number">
+  The bin ID.
+</ResponseField>
+
+## Type Conversion Functions
+
+<br/>
+
+### pairAccountToPair
+
+Converts a `PairAccount` object to a `Pair` object.
+
+**Parameters**
+
+<ParamField path="account" type="PairAccount" required>
+  The `PairAccount` object.
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="Pair">
+  The `Pair` object.
+</ResponseField>

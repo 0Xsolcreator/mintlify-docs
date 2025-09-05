@@ -7,7 +7,10 @@
     "dark": "#ff0000",
     "light": "#6946E2"
   },
-  "favicon": "/favicon.svg",
+  "appearance": {
+    "default": "dark"
+  },
+  "favicon": "/favicon.png",
   "navigation": {
     "tabs": [
       {
@@ -21,6 +24,7 @@
             "group": "DLMM",
             "pages": [
               "dlmm/introduction",
+              "dlmm/quick-start",
               "dlmm/getting-started-with-dllm-sdk",
               "dlmm/configure-token-metadata",
               "dlmm/create-pool",
@@ -32,35 +36,48 @@
           {
             "group": "AMM",
             "pages": [
-              "amm/introduction"
+              "amm/introduction",
+              "amm/getting-started",
+              "amm/create-pool"
+            ]
+          },
+          {
+            "group": "Recipes",
+            "pages": [ 
+              {
+                "group": "Alerts",
+                "pages": ["recipes/alert-new-pool"]
+              }
             ]
           }
         ]
       },
       {
-        "tab": "SDK Reference",
+        "tab": "API References",
         "groups": [
-          
+          {
+            "group": "DLMM SDK",
+            "pages": [
+              "api-reference/dlmm-saros-sdk/overview",
+              {
+                "group": "API",
+                "pages": [
+                  "api-reference/dlmm-saros-sdk/liquidity-book-services",
+                  "api-reference/dlmm-saros-sdk/lb-swap-service",
+                  "api-reference/dlmm-saros-sdk/utils"
+                ]
+              }
+            ]
+          }
         ]
       }
     ]
   },
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "light": "/logo/logo.png",
+    "dark": "/logo/logo.png"
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
   },
   "contextual": {
     "options": [
@@ -76,9 +93,19 @@
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "x": "https://x.com/saros_xyz",
+      "github": "https://github.com/saros-xyz/",
+      "telegram": "https://t.me/SarosDevStation"
     }
+  },
+  "background": {
+    "decoration": "grid"
+  },
+  "seo": {
+      "indexing": "all",
+      "metatags": {
+        "og:type": "website",
+        "og:site_name": "Saros Integration Docs"
+      }
   }
 }

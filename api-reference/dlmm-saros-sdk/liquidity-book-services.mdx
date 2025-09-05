@@ -1,0 +1,709 @@
+---
+title: 'LiquidityBookServices'
+---
+
+The `LiquidityBookServices` class is the main entry point for interacting with the Saros DLMM SDK. It provides methods for creating and managing liquidity pools, positions, and performing swaps.
+
+## Constructor
+
+### new LiquidityBookServices
+
+Creates a new instance of the `LiquidityBookServices` class.
+
+**Parameters**
+
+<ParamField path="config" type="ILiquidityBookConfig" required>
+  <Expandable title="properties">
+    <ResponseField name="mode" type="MODE">
+        The mode of the SDK. Can be `TESTNET`, `DEVNET`, or `MAINNET`.
+    </ResponseField>
+    <ResponseField name="options" type="object">
+        <Expandable title="properties">
+            <ResponseField name="rpcUrl" type="string">
+                The URL of the RPC endpoint.
+            </ResponseField>
+            <ResponseField name="commitmentOrConfig" type="Commitment | ConnectionConfig">
+                The commitment or connection configuration.
+            </ResponseField>
+        </Expandable>
+    </ResponseField>
+  </Expandable>
+</ParamField>
+
+---
+
+## Properties
+
+### `lbConfig`
+
+The public key of the Liquidity Book program configuration.
+
+**Returns**
+
+<ResponseField name="Returns" type="PublicKey">
+  The public key of the configuration.
+</ResponseField>
+
+### `hooksConfig`
+
+The public key of the hooks program configuration.
+
+**Returns**
+
+<ResponseField name="Returns" type="PublicKey">
+  The public key of the configuration.
+</ResponseField>
+
+---
+
+## Methods
+
+### getPairAccount
+
+Retrieves the account information for a given liquidity pair.
+
+**Parameters**
+
+<ParamField path="pair" type="PublicKey" required>
+  The public key of the liquidity pair.
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="Promise<PairAccount>">
+  <Expandable title="properties">
+    <ResponseField name="bump" type="number[]">
+        The bump of the pair account.
+    </ResponseField>
+    <ResponseField name="liquidityBookConfig" type="PublicKey">
+        The public key of the liquidity book configuration.
+    </ResponseField>
+    <ResponseField name="binStep" type="number">
+        The bin step of the pair.
+    </ResponseField>
+    <ResponseField name="binStepSeed" type="number[]">
+        The bin step seed of the pair.
+    </ResponseField>
+    <ResponseField name="tokenMintX" type="PublicKey">
+        The public key of the X token mint.
+    </ResponseField>
+    <ResponseField name="tokenMintY" type="PublicKey">
+        The public key of the Y token mint.
+    </ResponseField>
+    <ResponseField name="staticFeeParameters" type="StaticFeeParameters">
+        The static fee parameters of the pair.
+    </ResponseField>
+    <ResponseField name="activeId" type="number">
+        The active ID of the pair.
+    </ResponseField>
+    <ResponseField name="dynamicFeeParameters" type="DynamicFeeParameters">
+        The dynamic fee parameters of the pair.
+    </ResponseField>
+    <ResponseField name="protocolFeesX" type="BN">
+        The protocol fees for the X token.
+    </ResponseField>
+    <ResponseField name="protocolFeesY" type="BN">
+        The protocol fees for the Y token.
+    </ResponseField>
+    <ResponseField name="hook" type="PublicKey | null">
+        The public key of the hook, or null if there is no hook.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+### getPositionAccount
+
+Retrieves the account information for a given position.
+
+**Parameters**
+
+<ParamField path="position" type="PublicKey" required>
+  The public key of the position.
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="Promise<any>">
+  A promise that resolves to the position account information.
+</ResponseField>
+
+### getBinArray
+
+Retrieves the bin array for a given pair and bin array index. If the bin array is not initialized, it will be initialized if a transaction and payer are provided.
+
+**Parameters**
+
+<ParamField path="params" type="GetBinArrayParams" required>
+<Expandable title="properties">
+    <ResponseField name="binArrayIndex" type="number">
+        The index of the bin array.
+    </ResponseField>
+    <ResponseField name="pair" type="PublicKey">
+        The public key of the pair.
+    </ResponseField>
+    <ResponseField name="payer" type="PublicKey">
+        The public key of the payer.
+    </ResponseField>
+    <ResponseField name="transaction" type="Transaction">
+        The transaction to add the instruction to.
+    </ResponseField>
+</Expandable>
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="Promise<PublicKey>">
+  A promise that resolves to the public key of the bin array.
+</ResponseField>
+
+### getBinArrayInfo
+
+Retrieve active bins array and the next or previous bins array
+
+**Parameters**
+
+<ParamField path="params" type="GetBinsArrayInfoParams" required>
+    <Expandable title="properties">
+        <ResponseField name="binArrayIndex" type="number">
+            The index of the bin array.
+        </ResponseField>
+        <ResponseField name="pair" type="PublicKey">
+            The public key of the pair.
+        </ResponseField>
+        <ResponseField name="payer" type="PublicKey">
+            The public key of the payer.
+        </ResponseField>
+    </Expandable>
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="Promise<{ bins: any[]; resultIndex: number }>">
+  A promise that resolves to an object containing the bins and the result index.
+</ResponseField>
+
+### getBinsReserveInformation
+
+This function calculates and returns the reserve amounts (X and Y) for each bin within a specified liquidity position. It fetches position details, retrieves the relevant bin arrays, and then computes the reserves based on the liquidity shares held in the position.
+
+**Parameters**
+
+<ParamField path="params" type="GetBinsReserveParams" required>
+    <Expandable title="properties">
+        <ResponseField name="position" type="PublicKey">
+            The public key of the position.
+        </ResponseField>
+        <ResponseField name="pair" type="PublicKey">
+            The public key of the pair.
+        </ResponseField>
+        <ResponseField name="payer" type="PublicKey">
+            The public key of the payer.
+        </ResponseField>
+    </Expandable>
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="Promise<GetBinsReserveResponse[]>">
+  A promise that resolves to an array of objects containing the reserve information for each bin.
+</ResponseField>
+
+### createPairWithConfig
+
+Creates a new liquidity pair with the given configuration.
+
+**Parameters**
+
+<ParamField path="params" type="CreatePairWithConfigParams" required>
+    <Expandable title="properties">
+        <ResponseField name="tokenBase" type="object">
+            <Expandable title="properties">
+                <ResponseField name="decimal" type="number">
+                    The decimal of the base token.
+                </ResponseField>
+                <ResponseField name="mintAddress" type="string">
+                    The mint address of the base token.
+                </ResponseField>
+            </Expandable>
+        </ResponseField>
+        <ResponseField name="tokenQuote" type="object">
+            <Expandable title="properties">
+                <ResponseField name="decimal" type="number">
+                    The decimal of the quote token.
+                </ResponseField>
+                <ResponseField name="mintAddress" type="string">
+                    The mint address of the quote token.
+                </ResponseField>
+            </Expandable>
+        </ResponseField>
+        <ResponseField name="binStep" type="number">
+            The bin step of the pair.
+        </ResponseField>
+        <ResponseField name="ratePrice" type="number">
+            The rate price of the pair.
+        </ResponseField>
+        <ResponseField name="payer" type="PublicKey">
+            The public key of the payer.
+        </ResponseField>
+    </Expandable>
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="Promise<object>">
+  A promise that resolves to an object containing the transaction, pair public key, bin array public keys, hooks config, and active bin.
+</ResponseField>
+
+### createPosition
+
+Creates a new liquidity position.
+
+**Parameters**
+
+<ParamField path="params" type="CreatePositionParams" required>
+    <Expandable title="properties">
+        <ResponseField name="payer" type="PublicKey">
+            The public key of the payer.
+        </ResponseField>
+        <ResponseField name="relativeBinIdLeft" type="number">
+            The relative bin ID of the left side of the position.
+        </ResponseField>
+        <ResponseField name="relativeBinIdRight" type="number">
+            The relative bin ID of the right side of the position.
+        </ResponseField>
+        <ResponseField name="pair" type="PublicKey">
+            The public key of the pair.
+        </ResponseField>
+        <ResponseField name="binArrayIndex" type="number">
+            The index of the bin array.
+        </ResponseField>
+        <ResponseField name="positionMint" type="PublicKey">
+            The public key of the position mint.
+        </ResponseField>
+        <ResponseField name="transaction" type="Transaction">
+            The transaction to add the instruction to.
+        </ResponseField>
+    </Expandable>
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="Promise<{ position: string }>">
+  A promise that resolves to an object containing the position public key.
+</ResponseField>
+
+### addLiquidityIntoPosition
+
+Adds liquidity into an existing position.
+
+**Parameters**
+
+<ParamField path="params" type="AddLiquidityIntoPositionParams" required>
+    <Expandable title="properties">
+        <ResponseField name="positionMint" type="PublicKey">
+            The public key of the position mint.
+        </ResponseField>
+        <ResponseField name="payer" type="PublicKey">
+            The public key of the payer.
+        </ResponseField>
+        <ResponseField name="pair" type="PublicKey">
+            The public key of the pair.
+        </ResponseField>
+        <ResponseField name="transaction" type="Transaction">
+            The transaction to add the instruction to.
+        </ResponseField>
+        <ResponseField name="liquidityDistribution" type="Distribution[]">
+            The distribution of liquidity.
+        </ResponseField>
+        <ResponseField name="amountY" type="number">
+            The amount of Y token to add.
+        </ResponseField>
+        <ResponseField name="amountX" type="number">
+            The amount of X token to add.
+        </ResponseField>
+        <ResponseField name="binArrayLower" type="PublicKey">
+            The public key of the lower bin array.
+        </ResponseField>
+        <ResponseField name="binArrayUpper" type="PublicKey">
+            The public key of the upper bin array.
+        </ResponseField>
+    </Expandable>
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="Promise<void>">
+  A promise that resolves when the liquidity has been added.
+</ResponseField>
+
+### removeMultipleLiquidity
+
+Removes liquidity from multiple positions.
+
+**Parameters**
+
+<ParamField path="params" type="RemoveMultipleLiquidityParams" required>
+<Expandable title="properties">
+    <ResponseField name="maxPositionList" type="object[]">
+        The list of positions to remove liquidity from.
+    </ResponseField>
+    <ResponseField name="payer" type="PublicKey">
+        The public key of the payer.
+    </ResponseField>
+    <ResponseField name="type" type="string">
+        The type of removal. Can be `removeBoth`, `removeBaseToken`, or `removeQuoteToken`.
+    </ResponseField>
+    <ResponseField name="pair" type="PublicKey">
+        The public key of the pair.
+    </ResponseField>
+    <ResponseField name="tokenMintX" type="PublicKey">
+        The public key of the X token mint.
+    </ResponseField>
+    <ResponseField name="tokenMintY" type="PublicKey">
+        The public key of the Y token mint.
+    </ResponseField>
+    <ResponseField name="activeId" type="number">
+        The active ID of the pair.
+    </ResponseField>
+</Expandable>
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="Promise<RemoveMultipleLiquidityResponse>">
+    <Expandable title="properties">
+        <ResponseField name="txs" type="Transaction[]">
+            The transactions to remove liquidity.
+        </ResponseField>
+        <ResponseField name="txCreateAccount" type="Transaction">
+            The transaction to create the account.
+        </ResponseField>
+        <ResponseField name="txCloseAccount" type="Transaction">
+            The transaction to close the account.
+        </ResponseField>
+        <ResponseField name="positionClosed" type="object[]">
+            The list of closed positions.
+        </ResponseField>
+    </Expandable>
+</ResponseField>
+
+### swap
+
+Performs a swap between two tokens.
+
+**Parameters**
+
+<ParamField path="params" type="SwapParams" required>
+    <Expandable title="properties">
+        <ResponseField name="tokenMintX" type="PublicKey">
+            The public key of the X token mint.
+        </ResponseField>
+        <ResponseField name="tokenMintY" type="PublicKey">
+            The public key of the Y token mint.
+        </ResponseField>
+        <ResponseField name="amount" type="bigint">
+            The amount to swap.
+        </ResponseField>
+        <ResponseField name="otherAmountOffset" type="bigint">
+            The other amount offset.
+        </ResponseField>
+        <ResponseField name="swapForY" type="boolean">
+            Whether to swap for the Y token.
+        </ResponseField>
+        <ResponseField name="isExactInput" type="boolean">
+            Whether the input amount is exact.
+        </ResponseField>
+        <ResponseField name="pair" type="PublicKey">
+            The public key of the pair.
+        </ResponseField>
+        <ResponseField name="hook" type="PublicKey">
+            The public key of the hook.
+        </ResponseField>
+        <ResponseField name="payer" type="PublicKey">
+            The public key of the payer.
+        </ResponseField>
+    </Expandable>
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="Promise<Transaction>">
+  A promise that resolves to the swap transaction.
+</ResponseField>
+
+### getQuote
+
+Calculates the estimated output amount for a swap, considering slippage and price impact.
+
+**Parameters**
+
+<ParamField path="params" type="GetTokenOutputParams" required>
+    <Expandable title="properties">
+        <ResponseField name="pair" type="PublicKey">
+            The public key of the pair.
+        </ResponseField>
+        <ResponseField name="tokenBase" type="PublicKey">
+            The public key of the base token.
+        </ResponseField>
+        <ResponseField name="tokenQuote" type="PublicKey">
+            The public key of the quote token.
+        </ResponseField>
+        <ResponseField name="amount" type="bigint">
+            The amount to swap.
+        </ResponseField>
+        <ResponseField name="swapForY" type="boolean">
+            Whether to swap for the Y token.
+        </ResponseField>
+        <ResponseField name="isExactInput" type="boolean">
+            Whether the input amount is exact.
+        </ResponseField>
+        <ResponseField name="tokenBaseDecimal" type="number">
+            The decimal of the base token.
+        </ResponseField>
+        <ResponseField name="tokenQuoteDecimal" type="number">
+            The decimal of the quote token.
+        </ResponseField>
+        <ResponseField name="slippage" type="number">
+            The slippage tolerance.
+        </ResponseField>
+    </Expandable>
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="Promise<GetTokenOutputResponse>">
+    <Expandable title="properties">
+        <ResponseField name="amountIn" type="bigint">
+            The amount in.
+        </ResponseField>
+        <ResponseField name="amountOut" type="bigint">
+            The amount out.
+        </ResponseField>
+        <ResponseField name="priceImpact" type="number">
+            The price impact.
+        </ResponseField>
+        <ResponseField name="amount" type="bigint">
+            The amount.
+        </ResponseField>
+        <ResponseField name="otherAmountOffset" type="bigint">
+            The other amount offset.
+        </ResponseField>
+    </Expandable>
+</ResponseField>
+
+### getMaxAmountOutWithFee
+
+Calculates the maximum possible output amount for a given input amount, considering the current pool state and fees.
+
+**Parameters**
+
+<ParamField path="pairAddress" type="PublicKey" required>
+  The public key of the liquidity pair.
+</ParamField>
+<ParamField path="amount" type="number" required>
+  The input amount.
+</ParamField>
+<ParamField path="swapForY" type="boolean" required>
+  Whether to swap for the Y token.
+</ParamField>
+<ParamField path="decimalBase" type="number" required>
+  The decimals of the base token.
+</ParamField>
+<ParamField path="decimalQuote" type="number" required>
+  The decimals of the quote token.
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="Promise<{ maxAmountOut: number; price: number }>">
+  A promise that resolves to an object containing the maximum output amount and the price.
+</ResponseField>
+
+### getDexName
+
+Returns the name of the DEX.
+
+**Returns**
+
+<ResponseField name="Returns" type="string">
+  The name of the DEX.
+</ResponseField>
+
+### getDexProgramId
+
+Returns the program ID of the DEX.
+
+**Returns**
+
+<ResponseField name="Returns" type="PublicKey">
+  The program ID of the DEX.
+</ResponseField>
+
+### fetchPoolAddresses
+
+Fetches the addresses of all liquidity pools.
+
+**Returns**
+
+<ResponseField name="Returns" type="Promise<string[]>">
+  A promise that resolves to an array of pool addresses.
+</ResponseField>
+
+### getUserPositions
+
+Fetches the liquidity positions for a given user and pair.
+
+**Parameters**
+
+<ParamField path="params" type="UserPositionsParams" required>
+    <Expandable title="properties">
+        <ResponseField name="payer" type="PublicKey">
+            The public key of the payer.
+        </ResponseField>
+        <ResponseField name="pair" type="PublicKey">
+            The public key of the pair.
+        </ResponseField>
+    </Expandable>
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="Promise<any[]>">
+  A promise that resolves to an array of position information objects.
+</ResponseField>
+
+### quote
+
+Retrieves a quote for a swap. This is a convenience method that wraps `getQuote`.
+
+**Parameters**
+
+<ParamField path="params" type="object" required>
+  An object containing the parameters for the quote.
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="Promise<GetTokenOutputResponse>">
+    <Expandable title="properties">
+        <ResponseField name="amountIn" type="bigint">
+            The amount in.
+        </ResponseField>
+        <ResponseField name="amountOut" type="bigint">
+            The amount out.
+        </ResponseField>
+        <ResponseField name="priceImpact" type="number">
+            The price impact.
+        </ResponseField>
+        <ResponseField name="amount" type="bigint">
+            The amount.
+        </ResponseField>
+        <ResponseField name="otherAmountOffset" type="bigint">
+            The other amount offset.
+        </ResponseField>
+    </Expandable>
+</ResponseField>
+
+### fetchPoolMetadata
+
+Fetches the metadata for a given liquidity pool.
+
+**Parameters**
+
+<ParamField path="pair" type="string" required>
+  The public key of the liquidity pair.
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="Promise<PoolMetadata>">
+    <Expandable title="properties">
+        <ResponseField name="poolAddress" type="string">
+            The public key of the liquidity pair.
+        </ResponseField>
+        <ResponseField name="baseMint" type="string">
+            The mint address of the base token.
+        </ResponseField>
+        <ResponseField name="baseReserve" type="string">
+            The reserve of the base token.
+        </ResponseField>
+        <ResponseField name="quoteMint" type="string">
+            The mint address of the quote token.
+        </ResponseField>
+        <ResponseField name="quoteReserve" type="string">
+            The reserve of the quote token.
+        </ResponseField>
+        <ResponseField name="tradeFee" type="number">
+            The trade fee.
+        </ResponseField>
+        <ResponseField name="extra" type="object">
+            <Expandable title="properties">
+                <ResponseField name="hook" type="string">
+                    The hook of the pair.
+                </ResponseField>
+                <ResponseField name="tokenQuoteDecimal" type="number">
+                    The decimal of the quote token.
+                </ResponseField>
+                <ResponseField name="tokenBaseDecimal" type="number">
+                    The decimal of the base token.
+                </ResponseField>
+            </Expandable>
+        </ResponseField>
+    </Expandable>
+</ResponseField>
+
+### getPairVaultInfo
+
+Retrieves the vault information for a given token and pair.
+
+**Parameters**
+
+<ParamField path="params" type="object" required>
+  An object containing the parameters for retrieving the vault info.
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="Promise<PublicKey>">
+  A promise that resolves to the public key of the pair vault.
+</ResponseField>
+
+### getUserVaultInfo
+
+Retrievess the vault information for a given token and user.
+
+**Parameters**
+
+<ParamField path="params" type="GetUserVaultInfoParams" required>
+    <Expandable title="properties">
+        <ResponseField name="tokenAddress" type="PublicKey">
+            The public key of the token address.
+        </ResponseField>
+        <ResponseField name="payer" type="PublicKey">
+            The public key of the payer.
+        </ResponseField>
+        <ResponseField name="transaction" type="Transaction">
+            The transaction to add the instruction to.
+        </ResponseField>
+    </Expandable>
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="Promise<PublicKey>">
+  A promise that resolves to the public key of the user vault.
+</ResponseField>
+
+### listenNewPoolAddress
+
+Listens for new liquidity pool creation events and executes a callback function when a new pool is created.
+
+**Parameters**
+
+<ParamField path="postTxFunction" type="(address: string) => Promise<void>" required>
+  The callback function to execute when a new pool is created.
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="void"></ResponseField>

@@ -1,0 +1,72 @@
+---
+title: 'LBSwapService'
+---
+
+The `LBSwapService` class provides methods for calculating swap amounts and fees. It is used internally by the `LiquidityBookServices` class, but can also be used as a standalone service.
+
+## Constructor
+
+### new LBSwapService
+
+Creates a new instance of the `LBSwapService` class.
+
+**Parameters**
+
+<ParamField path="lbProgram" type="Program<Idl>" required>
+  The Liquidity Book program instance.
+</ParamField>
+<ParamField path="connection" type="Connection" required>
+  The Solana connection object.
+</ParamField>
+
+---
+
+## Methods
+
+### fromLbConfig
+
+A static method to create a new instance of the `LBSwapService` class.
+
+**Parameters**
+
+<ParamField path="lbProgram" type="Program<Idl>" required>
+  The Liquidity Book program instance.
+</ParamField>
+<ParamField path="connection" type="Connection" required>
+  The Solana connection object.
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="LBSwapService">
+  A new instance of `LBSwapService`.
+</ResponseField>
+
+### getBinArray
+
+Retrieves the bin array for a given pair and bin array index.
+
+**Parameters**
+
+<ParamField path="params" type="GetBinArrayParams" required>
+    <Expandable title="properties">
+        <ResponseField name="binArrayIndex" type="number">
+            The index of the bin array.
+        </ResponseField>
+        <ResponseField name="pair" type="PublicKey">
+            The public key of the pair.
+        </ResponseField>
+        <ResponseField name="payer" type="PublicKey">
+            The public key of the payer.
+        </ResponseField>
+        <ResponseField name="transaction" type="Transaction">
+            The transaction to add the instruction to.
+        </ResponseField>
+    </Expandable>
+</ParamField>
+
+**Returns**
+
+<ResponseField name="Returns" type="PublicKey">
+  The public key of the bin array.
+</ResponseField>
